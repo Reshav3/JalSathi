@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
-import 'app.dart';
+﻿import 'package:jal_sathi/app.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const JalSathiApp());

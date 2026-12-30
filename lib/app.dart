@@ -1,16 +1,17 @@
-import 'package:flutter/material.dart';
-
-import 'pages/splash_page.dart';
+﻿import 'package:jal_sathi/pages/splash_page.dart';
+import 'package:jal_sathi/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class JalSathiApp extends StatelessWidget {
   const JalSathiApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'JalSathi',
       debugShowCheckedModeBanner: false,
-      home: SplashPage(),
+      theme: AppTheme.light,
+      home: const SplashPage(),
     );
   }
 }
