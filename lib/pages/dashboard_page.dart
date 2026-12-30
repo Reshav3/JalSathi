@@ -1,38 +1,68 @@
-import 'package:flutter/material.dart';
+﻿import 'package:jal_sathi/pages/complaints_tab.dart';
+import 'package:jal_sathi/pages/home_tab.dart';
+import 'package:jal_sathi/pages/profile_tab.dart';
+import 'package:jal_sathi/pages/schedule_tab.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'login_page.dart';
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key, required this.role});
 
-class DashboardPage extends StatelessWidget {
   final String role;
 
-  const DashboardPage({super.key, required this.role});
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  // Which tab is selected (0 = Home, 1 = Schedule, 2 = Complaints, 3 = Profile)
+  int currentIndex = 0;
+
+  void selectTab(int index) {
+    setState(() {
+      currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> pages = <Widget>[
+      HomeTab(role: widget.role, onTabSelected: selectTab),
+      const ScheduleTab(),
+      const ComplaintsTab(),
+      ProfileTab(role: widget.role),
+    ];
+
     return Scaffold(
-      backgroundColor: Colors.grey.shade300,
-      appBar: AppBar(
-        backgroundColor: Colors.indigo.shade900,
-        foregroundColor: Colors.white,
-        title: Text('$role Dashboard'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginPage()),
-              );
-            },
-            child: const Text('Logout', style: TextStyle(color: Colors.white)),
+      body: SafeArea(child: pages[currentIndex]),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor: Colors.indigo.shade900,
+        unselectedItemColor: Colors.grey,
+        onTap: selectTab,
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.schedule_outlined),
+            activeIcon: Icon(Icons.schedule),
+            label: 'Schedule',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.report_problem_outlined),
+            activeIcon: Icon(Icons.report_problem),
+            label: 'Complaints',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
-      ),
-      // Empty for Sprint 1
-      body: const Center(
-        child: Text(
-          'Welcome to JalSathi!',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
       ),
     );
   }
