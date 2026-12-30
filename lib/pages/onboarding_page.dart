@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:jal_sathi/pages/onboarding_page_two.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'onboarding_page_two.dart';
+const Color _navy = Color(0xFF1A237E);
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
@@ -8,66 +9,60 @@ class OnboardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade300,
       body: SafeArea(
-        child: Container(
-          width: double.infinity,
+        child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                '1 / 3',
-                style: TextStyle(fontSize: 16, color: Colors.black54),
+            children: <Widget>[
+              const Align(
+                alignment: Alignment.topRight,
+                child: Text('1 / 3', style: TextStyle(color: Colors.grey)),
               ),
-              const SizedBox(height: 30),
+              const Spacer(),
               Container(
-                height: 180,
-                width: 180,
+                width: 130,
+                height: 130,
                 decoration: BoxDecoration(
+                  color: Colors.indigo.shade100,
                   shape: BoxShape.circle,
-                  color: Colors.white,
-                  border: Border.all(color: Colors.black, width: 1),
                 ),
-                child: Icon(
-                  Icons.schedule,
-                  size: 90,
-                  color: Colors.indigo.shade900,
-                ),
+                child: const Icon(Icons.schedule, size: 64, color: _navy),
               ),
-              const SizedBox(height: 40),
-              Text(
+              const SizedBox(height: 32),
+              const Text(
                 'Check Water Schedule',
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.indigo.shade900,
+                  fontWeight: FontWeight.w700,
+                  color: _navy,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               const Text(
-                'See the water supply timings for your block.',
+                'See when water supply is coming to your block, every day of the week.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, color: Colors.black54),
+                style: TextStyle(fontSize: 14, color: Colors.black54),
               ),
-              const SizedBox(height: 50),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.indigo.shade900,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 50),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const OnboardingPageTwo(),
-                    ),
-                  );
-                },
-                child: const Text(
-                  'Next',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              const Spacer(),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _navy,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) =>
+                            const OnboardingPageTwo(),
+                      ),
+                    );
+                  },
+                  child: const Text('Next'),
                 ),
               ),
             ],

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'login_page.dart';
+﻿import 'package:jal_sathi/pages/login_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingPageThree extends StatelessWidget {
   const OnboardingPageThree({super.key});
@@ -7,71 +7,120 @@ class OnboardingPageThree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade300,
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(24),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                '3 / 3',
-                style: TextStyle(fontSize: 16, color: Colors.black54),
+            children: <Widget>[
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) => const LoginPage(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    'Skip',
+                    style: TextStyle(
+                      color: Colors.indigo.shade900,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 30),
+              const Spacer(),
               Container(
-                height: 180,
-                width: 180,
+                height: 220,
+                width: 220,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white,
-                  border: Border.all(color: Colors.black, width: 1),
+                  color: Colors.blue.shade50,
                 ),
                 child: Icon(
                   Icons.track_changes,
-                  size: 90,
+                  size: 110,
                   color: Colors.indigo.shade900,
                 ),
               ),
               const SizedBox(height: 40),
               Text(
-                'Track Complaints',
+                'Track Your Complaints',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: Colors.indigo.shade900,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               const Text(
-                'See the status of your complaints anytime.',
+                'See the status of every complaint and who is fixing it.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, color: Colors.black54),
+                style: TextStyle(fontSize: 15, color: Colors.black54),
               ),
-              const SizedBox(height: 50),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  _buildDot(false),
+                  _buildDot(false),
+                  _buildDot(true),
+                ],
+              ),
+              const SizedBox(height: 30),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.indigo.shade900,
                   foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 50),
+                  minimumSize: const Size(double.infinity, 55),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                 ),
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const LoginPage(),
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) => const LoginPage(),
                     ),
                   );
                 },
-                child: const Text(
-                  'Get Started',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text(
+                      'Get Started',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Icon(Icons.arrow_forward),
+                  ],
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDot(bool isActive) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      height: 10,
+      width: isActive ? 28 : 10,
+      decoration: BoxDecoration(
+        color: isActive ? Colors.indigo.shade900 : Colors.grey.shade400,
+        borderRadius: BorderRadius.circular(5),
       ),
     );
   }
